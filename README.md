@@ -20,7 +20,7 @@ To see what a report looks like without an AWS account, read [`docs/sample-repor
 To audit a real account from Docker, build the small runtime image (no test dependencies) and pass credentials as environment variables:
 
 ```bash
-docker build -t aws-account-audit .
+docker build --target runtime -t aws-account-audit .
 eval "$(aws configure export-credentials --profile myprofile --format env)"   # works for SSO and static keys
 docker run --rm -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN \
   aws-account-audit --region eu-west-1 --redact

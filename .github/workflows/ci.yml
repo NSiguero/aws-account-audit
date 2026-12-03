@@ -33,5 +33,5 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - run: docker build --target test -t aws-account-audit:test .
       - run: docker run --rm aws-account-audit:test
-      - run: docker build -t aws-account-audit .
+      - run: docker build --target runtime -t aws-account-audit .
       - run: docker run --rm aws-account-audit --list-checks
